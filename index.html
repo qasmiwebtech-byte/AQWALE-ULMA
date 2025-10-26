@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Renowned Scholars' Impressions - Madrasah Rahmaniya Supaul</title>
+
+  <!-- ✅ Google Font & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --cream: #FFF7E6;
+      --green: #0B6B3A;
+      --text: #1a1a1a;
+      --radius: 16px;
+      --gold: #d4af37;
+      --dark-gold: #b8941f;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f3f5f4;
+      font-family: "Merriweather", serif;
+      line-height: 1.9;
+    }
+
+    .wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 15px;
+    }
+
+    h1 {
+      color: var(--green);
+      text-align: center;
+      font-size: clamp(24px, 4vw, 38px);
+      font-weight: 700;
+      text-shadow: 0 0 8px rgba(11, 150, 80, 0.4);
+      margin-bottom: 15px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #555;
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+
+    /* 🔰 Main container with golden border */
+    .main-container {
+      width: min(100%, 950px);
+      border: 3px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 25px;
+      background: var(--cream);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+      margin-bottom: 30px;
+    }
+
+    /* 🔰 Scholar box */
+    .scholar-box {
+      width: 100%;
+      background: white;
+      border: 2px solid var(--green);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(11, 107, 58, 0.2);
+      transition: all 0.4s ease;
+    }
+
+    /* ✨ Golden Border for Header */
+    .scholar-header {
+      background: linear-gradient(to right, #0b6b3a, #138b4a);
+      color: white;
+      padding: 18px 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 600;
+      position: relative;
+      transition: 0.3s;
+      border-bottom: 1px solid var(--gold);
+      box-shadow: inset 0 -1px 0.5px rgba(212, 175, 55, 0.7);
+    }
+
+    .scholar-header::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.9;
+      box-shadow: 0 0 6px rgba(212, 175, 55, 0.6);
+    }
+
+    .scholar-header:hover {
+      background: linear-gradient(to right, #0d8f4b, #15a65b);
+      transform: scale(1.01);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+    }
+
+    .scholar-header i {
+      margin-right: 12px;
+      font-size: 22px;
+      min-width: 25px;
+    }
+
+    .arrow {
+      transition: transform 0.3s ease;
+    }
+
+    .scholar-box.active .arrow {
+      transform: rotate(180deg);
+    }
+
+    .scholar-content {
+      max-height: 0;
+      overflow: hidden;
+      background: white;
+      color: var(--text);
+      font-size: 17px;
+      text-align: justify;
+      white-space: pre-wrap;
+      padding: 0 20px;
+      transition: all 0.6s ease;
+    }
+
+    .scholar-box.active .scholar-content {
+      max-height: 3000px;
+      padding: 20px;
+    }
+
+    .pattern {
+      width: 100%;
+      max-width: 960px;
+      height: 16px;
+      margin-top: 25px;
+      background: repeating-linear-gradient(
+        135deg,
+        var(--green),
+        var(--green) 8px,
+        transparent 8px,
+        transparent 16px
+      ),
+      repeating-linear-gradient(
+        45deg,
+        var(--green),
+        var(--green) 8px,
+        transparent 8px,
+        transparent 16px
+      );
+      opacity: 0.8;
+      border-radius: 5px;
+    }
+    
+    /* 🔰 Enhanced scholar designation */
+    .scholar-designation {
+      font-style: italic;
+      color: #f8f8f8;
+      margin-top: 8px;
+      font-size: 16px;
+      font-weight: 500;
+      background: rgba(11, 107, 58, 0.7);
+      padding: 6px 12px;
+      border-radius: 8px;
+      display: inline-block;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      border-left: 3px solid var(--gold);
+    }
+    
+    .scholar-name-container {
+      display: flex;
+      flex-direction: column;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrapper">
+    <h1>Renowned Scholars' Impressions</h1>
+    <div class="subtitle">Madrasah Rahmaniya, Supaul Darbhanga</div>
+
+    <!-- ✅ Main container with golden border -->
+    <div class="main-container">
+      <!-- ✅ All Scholar Boxes -->
+
+      <div class="scholar-box">
+        <div class="scholar-header">
+          <div class="scholar-name-container">
+            <div>
+              <i class="fa-solid fa-user-tie"></i> Hazrat Ameer-e-Shariat Maulana Syed Minnatullah Sahab Rahmani
+            </div>
+            <div class="scholar-designation">Sajjada Nashin Khanqah Rahmani, Munger; Founder and General Secretary, All India Muslim Personal Law Board</div>
+          </div>
+          <i class="fa-solid fa-chevron-down arrow"></i>
+        </div>
+        <div class="scholar-content">
+          Madrasah Rahmaniya Supaul, Birool, District Darbhanga — under the presidency and supervision of this humble servant — is rendering invaluable services in the field of religion and Islamic sciences.
+          Alhamdulillah, the accounts and administration of the Madrasah are completely satisfactory.
+          The Madrasah is progressing day by day in the field of education.
+          From the beginning to the end of Arabic education is provided.
+          For the hostel (Dar-ul-Iqamah), 48 rooms have been constructed so far, and now there is a plan to build classrooms and a Dar-ul-Hadith building.
+          In any case, I feel happy to say that Alhamdulillah! Madrasah Rahmaniya is among the distinguished Madaris (Islamic seminaries) of India.
+          My appeal is that people of generosity should consider the assistance and support of this Madrasah as a national and religious duty and pay attention towards it.
+        </div>
+      </div>
+
+      <div class="scholar-box">
+        <div class="scholar-header">
+          <div class="scholar-name-container">
+            <div>
+              <i class="fa-solid fa-user-graduate"></i> Hakimul Islam Hazrat Maulana Qari Muhammad Tayyib Sahab
+            </div>
+            <div class="scholar-designation">Rector, Darul Uloom Deoband</div>
+          </div>
+          <i class="fa-solid fa-chevron-down arrow"></i>
+        </div>
+        <div class="scholar-content">
+          I had the honor of participating in the grand conference of Madrasah Rahmaniya.
+          This Madrasah is a beacon of scholarly light and is performing distinguished services in the propagation of the knowledge of Prophethood.
+        </div>
+      </div>
+
+      <div class="scholar-box">
+        <div class="scholar-header">
+          <div class="scholar-name-container">
+            <div>
+              <i class="fa-solid fa-user-tie"></i> Hazrat Al-Haj Maulana Abu Saud Ahmad Sahab
+            </div>
+            <div class="scholar-designation">Ameer-e-Shariat, Karnataka</div>
+          </div>
+          <i class="fa-solid fa-chevron-down arrow"></i>
+        </div>
+        <div class="scholar-content">
+          Madrasah Rahmaniya is a well-known great academic center of Bihar.
+          Education is provided from the beginning up to Daurah-e-Hadith (final year of Hadith).
+          The Madrasah deserves the special attention of generous people.
+        </div>
+      </div>
+
+      <div class="scholar-box">
+        <div class="scholar-header">
+          <div class="scholar-name-container">
+            <div>
+              <i class="fa-solid fa-book-quran"></i> Mufassir-e-Qur'an Hazrat Maulana Quraish Sahab
+            </div>
+            <div class="scholar-designation">Dharmatalla, Kolkata</div>
+          </div>
+          <i class="fa-solid fa-chevron-down arrow"></i>
+        </div>
+        <div class="scholar-content">
+          Madrasah Rahmaniya holds a distinguished position in the province of Bihar
+          for its religious environment and excellent education and training.
+        </div>
+      </div>
+
+      <div class="scholar-box">
+        <div class="scholar-header">
+          <div class="scholar-name-container">
+            <div>
+              <i class="fa-solid fa-book-quran"></i> Shaikh-ut-Tafseer Hazrat Maulana Fakhrul Hasan Sahab
+            </div>
+            <div class="scholar-designation">Darul Uloom Deoband</div>
+          </div>
+          <i class="fa-solid fa-chevron-down arrow"></i>
+        </div>
+        <div class="scholar-content">
+          I have visited Madrasah Rahmaniya for the second time.
+          By the grace of Allah, the educational and administrative performance of the Madrasah is satisfactory.
+        </div>
+      </div>
+
+      <div class="scholar-box">
+        <div class="scholar-header">
+          <div class="scholar-name-container">
+            <div>
+              <i class="fa-solid fa-user-tie"></i> Hazrat Maulana Abdul Aleem Farooqi Sahab
+            </div>
+            <div class="scholar-designation">Dar-ul-Muballigheen, Lucknow</div>
+          </div>
+          <i class="fa-solid fa-chevron-down arrow"></i>
+        </div>
+        <div class="scholar-content">
+          Madrasah Rahmaniya is among the famous religious centers of India.
+          In addition to Islamic sciences, there is also a good arrangement for modern education in its curriculum,
+          which is greatly needed in the Indian Union.
+        </div>
+      </div>
+
+      <div class="scholar-box">
+        <div class="scholar-header">
+          <div class="scholar-name-container">
+            <div>
+              <i class="fa-solid fa-book"></i> Hazrat Maulana Anzar Shah Kashmiri
+            </div>
+            <div class="scholar-designation">Shaikh-ul-Hadith, Waqf Darul Uloom Deoband</div>
+          </div>
+          <i class="fa-solid fa-chevron-down arrow"></i>
+        </div>
+        <div class="scholar-content">
+          In India, Madrasah Rahmaniya — in its nature — is undoubtedly unique.
+        </div>
+      </div>
+
+      <div class="scholar-box">
+        <div class="scholar-header">
+          <div class="scholar-name-container">
+            <div>
+              <i class="fa-solid fa-scale-balanced"></i> Hazrat Mufti Zia-ul-Haq Sahab
+            </div>
+            <div class="scholar-designation">Dehlawi</div>
+          </div>
+          <i class="fa-solid fa-chevron-down arrow"></i>
+        </div>
+        <div class="scholar-content">
+          After seeing the educational condition of Madrasah Rahmaniya and meeting the teachers and administrators,
+          I felt great pleasure.
+          This Madrasah in this region deserves the attention of generous people.
+        </div>
+      </div>
+
+      <div class="scholar-box">
+        <div class="scholar-header">
+          <div class="scholar-name-container">
+            <div>
+              <i class="fa-solid fa-scale-balanced"></i> Hazrat Maulana Mufti Atiqur Rahman Sahab
+            </div>
+            <div class="scholar-designation">Nadwat-ul-Musannifeen, Delhi</div>
+          </div>
+          <i class="fa-solid fa-chevron-down arrow"></i>
+        </div>
+        <div class="scholar-content">
+          Hundreds of students are provided free meals by Madrasah Rahmaniya.
+          I am fully satisfied that this Madrasah is a very good and deserving recipient of Zakat.
+        </div>
+      </div>
+
+      <div class="scholar-box">
+        <div class="scholar-header">
+          <div class="scholar-name-container">
+            <div>
+              <i class="fa-solid fa-book"></i> Hazrat Maulana Syed Muhammad Miyan Sahab
+            </div>
+            <div class="scholar-designation">Shaikh-ul-Hadith, Madrasah Aminia, Delhi</div>
+          </div>
+          <i class="fa-solid fa-chevron-down arrow"></i>
+        </div>
+        <div class="scholar-content">
+          I also endorse the above-mentioned statement.
+        </div>
+      </div>
+
+      <div class="scholar-box">
+        <div class="scholar-header">
+          <div class="scholar-name-container">
+            <div>
+              <i class="fa-solid fa-user-tie"></i> Hazrat Al-Haj Maulana Mufti Ashraf Ali Sahab
+            </div>
+            <div class="scholar-designation">Ameer-e-Shariat, Karnataka</div>
+          </div>
+          <i class="fa-solid fa-chevron-down arrow"></i>
+        </div>
+        <div class="scholar-content">
+          Madrasah Rahmaniya, Supaul, District Darbhanga, State of Bihar,
+          is an old and well-known Madrasah.
+          In the hostel (Dar-ul-Iqamah), 355 students reside;
+          the number of teachers is 27;
+          the annual budget is 22 lakh rupees.
+          The undersigned had the opportunity to visit this Madrasah.
+          A request for cooperation from generous people is made.
+        </div>
+      </div>
+
+      <div class="scholar-box">
+        <div class="scholar-header">
+          <div class="scholar-name-container">
+            <div>
+              <i class="fa-solid fa-user-tie"></i> Hazrat Maulana Syed Muhammad Nizamuddin Sahab
+            </div>
+            <div class="scholar-designation">General Secretary, All India Muslim Personal Law Board, Ameer-e-Shariat, Bihar, Odisha, and Jharkhand</div>
+          </div>
+          <i class="fa-solid fa-chevron-down arrow"></i>
+        </div>
+        <div class="scholar-content">
+          Madrasah Rahmaniya holds a distinguished position among all the Madaris of Bihar,
+          because the services of Madrasah Rahmaniya in the propagation of knowledge and practice,
+          and for the nation and community, are unforgettable.
+          The election of Shaikh-e-Tariqat Hazrat Maulana Syed Shah Minnatullah Rahmani
+          as Ameer-e-Shariat took place here on 25th March 1957.
+          The first branch of Dar-ul-Qaza of Imarat-e-Shariah outside its headquarters
+          was established in this Madrasah on 19th April 1959.
+          This Madrasah was also a center of the Freedom Movement.
+        </div>
+      </div>
+
+      <div class="scholar-box">
+        <div class="scholar-header">
+          <div class="scholar-name-container">
+            <div>
+              <i class="fa-solid fa-scale-balanced"></i> Qazi-ul-Qudat Hazrat Maulana Mufti Mujahidul Islam Sahab Qasmi
+            </div>
+            <div class="scholar-designation">Imarat-e-Shariah Phulwari Sharif, Patna; Former President, All India Muslim Personal Law Board</div>
+          </div>
+          <i class="fa-solid fa-chevron-down arrow"></i>
+        </div>
+        <div class="scholar-content">
+          I had to stay in Madrasah Rahmaniya Supaul for the inspection of its educational, financial, and administrative affairs.
+          I examined all the documents and reviewed the educational ability of the students.
+          I am pleased that this Madrasah, due to its satisfactory performance in every department,
+          is worthy of admiration.
+          And I am confident that in the future, this institution will continue to perform brilliant services, Insha'Allah.
+          I appeal to all Muslims and to all generous people throughout the country
+          to cooperate as much as possible with this institution.
+          Only this much.
+        </div>
+      </div>
+    </div>
+
+    <div class="pattern"></div>
+  </main>
+
+  <!-- ✅ Accordion JS -->
+  <script>
+    const boxes = document.querySelectorAll('.scholar-box');
+    boxes.forEach(box => {
+      box.querySelector('.scholar-header').addEventListener('click', () => {
+        box.classList.toggle('active');
+      });
+    });
+  </script>
+</body>
+</html>
